@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="续页 NextPage 是一个本地聊天接力工具：挑选原话，整理接力说明，导出可核对来源的接力包。">
+  <meta name="color-scheme" content="light">
+  <title>续页 NextPage · 本地聊天接力工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到工作区</a>
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand" aria-label="续页 NextPage">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <div><strong>续页 <span>NextPage</span></strong><small>每一次继续，都有来处。</small></div>
+      </div>
+      <div class="header-meta"><span class="local-badge"><span aria-hidden="true"></span>本地处理</span><span class="version">v0.1</span></div>
+    </header>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">A LITTLE CONTEXT, A CLEAR NEXT STEP</p>
+        <h1 id="intro-title">把下一步和它的原话<br class="desktop-break">一起带走。</h1>
+        <p class="intro-copy">打开聊天导出，挑选值得保留的片段。<br>将决定、待办与背景写成接力卡，每一条都能回到原文。</p>
+      </div>
+      <div class="intro-note" aria-hidden="true">
+        <div class="note-top"><span class="note-dot"></span><span>给下一页的自己</span></div>
+        <div class="note-line wide"></div><div class="note-line"></div>
+        <div class="note-citation"><span>原话有出处</span><span>↗</span></div>
+        <div class="note-line short"></div>
+      </div>
+    </section>
+
+    <section class="import-bar" aria-label="打开档案">
+      <div class="import-actions">
+        <button class="button primary" id="demo-button" type="button"><span aria-hidden="true">✦</span> 试用虚构演示</button>
+        <button class="button secondary" id="import-button" type="button"><span aria-hidden="true">＋</span> 打开聊天 JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="import-info"><span id="source-name">尚未打开档案</span><button class="text-button" id="reset-button" type="button" disabled>清空本页</button></div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <p class="session-note"><span aria-hidden="true">◇</span> 文件只在本页处理。刷新或关闭不会自动保存，请及时导出。时间按设备时区显示。</p>
+    <nav class="mobile-nav" aria-label="工作区导航"><a href="#conversation-panel">会话</a><a href="#transcript-panel">原文</a><a href="#cards-panel">接力卡</a></nav>
+
+    <main id="workspace" class="workspace">
+      <section id="conversation-panel" class="panel conversation-panel" aria-labelledby="conversation-heading">
+        <div class="panel-heading"><h2 id="conversation-heading"><span class="step">01</span> 会话</h2><span class="count" id="conversation-count">0</span></div>
+        <label class="search-label" for="search-input"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="搜索标题或原话" autocomplete="off" disabled></label>
+        <div id="conversation-list" class="conversation-list"></div>
+      </section>
+
+      <section id="transcript-panel" class="panel transcript-panel" aria-labelledby="transcript-heading">
+        <div class="panel-heading"><h2 id="transcript-heading"><span class="step">02</span> 原文</h2><span class="quiet">勾选要引用的片段</span></div>
+        <div class="transcript-heading">
+          <h3 id="conversation-title">从一段对话开始</h3>
+          <p id="conversation-summary">试用虚构演示，或打开你的聊天导出文件。</p>
+          <div class="branch-toolbar"><label for="branch-filter">显示范围</label><select id="branch-filter" disabled><option value="all">全部分支</option><option value="current">当前分支</option><option value="other">其他分支</option></select></div>
+        </div>
+        <div id="archive-warnings" class="archive-warnings" hidden></div>
+        <div id="message-list" class="message-list"></div>
+        <div class="selection-bar"><span><strong id="selection-count">0</strong> 条原话已选</span><button id="clear-selection" class="text-button" type="button" disabled>取消勾选</button></div>
+      </section>
+
+      <section id="cards-panel" class="panel cards-panel" aria-labelledby="cards-heading">
+        <div class="panel-heading"><h2 id="cards-heading"><span class="step">03</span> 接力卡</h2><span id="entry-count" class="count">0</span></div>
+        <form id="entry-form" class="entry-form">
+          <p id="editing-label" class="editing-label" hidden></p>
+          <label for="entry-category">这条说明属于</label>
+          <select id="entry-category" disabled><option value="decision">当前决定</option><option value="todo">待办事项</option><option value="context">背景说明</option></select>
+          <label for="entry-note">接力说明</label>
+          <textarea id="entry-note" rows="4" maxlength="6000" placeholder="用自己的话写清楚，下一窗口需要知道什么……" required disabled></textarea>
+          <p class="field-help">分类和说明由整理者填写。请结合选中的原话核对，尤其注意“建议”是否已被确认。</p>
+          <div class="form-actions"><button id="add-entry" class="button primary" type="submit" disabled>加入接力卡</button><button id="cancel-edit" class="text-button" type="button" hidden>取消编辑</button></div>
+        </form>
+        <div id="entry-list" class="entry-list"></div>
+        <div class="export-section">
+          <label for="handoff-title">接力包标题</label><input id="handoff-title" type="text" value="聊天接力" maxlength="160" disabled>
+          <div class="export-actions"><button id="download-markdown" class="button secondary" type="button" disabled>接力说明 <span>.md ↓</span></button><button id="download-sources" class="button secondary" type="button" disabled>原文索引 <span>.json ↓</span></button></div>
+          <p class="field-help">建议保存两份：说明便于阅读，索引用于之后核对出处。</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="verify-panel" aria-labelledby="verify-heading">
+      <div class="verify-intro"><div><p class="eyebrow">CHECK THE SOURCE</p><h2 id="verify-heading">原话，还是当时那一句吗？</h2><p>打开一份聊天档案后，选择先前导出的来源索引，核对引用文字、说话人与记录是否仍能找到。</p></div><button id="verify-button" class="button secondary" type="button" disabled>选择 sources.json 核对</button><input id="verify-file" type="file" accept=".json,application/json" hidden></div>
+      <p class="verify-note">核对结果只反映本次导入的档案。“未找到”不表示内容已被删除；文字匹配也不代表接力说明的判断一定正确。</p>
+      <div id="verification-results" class="verification-results" aria-live="polite" hidden></div>
+    </section>
+
+    <footer><span>续页 NextPage · 一个小小的继续</span><span>无需账号 · 无需 API Key · 无外部依赖</span></footer>
+  </div>
+  <noscript><p class="noscript">续页需要启用 JavaScript 才能在本机处理文件。它不会上传你的聊天。</p></noscript>
+  <script src="core.js"></script>
+  <script src="demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
